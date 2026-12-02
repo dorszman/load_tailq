@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 W, H = 1600, 640
+TOP = 38  # no title: crop the empty band above the stage headers
 
 # Palette
 INK = "#1f2933"
@@ -79,8 +80,6 @@ D4X, D4W = 670, 300
 IQX, IQW = 1010, 360
 MID = SY + 87                      # pipeline arrow height
 
-# ---------------------------------------------------------------- title
-text(W / 2 + SHIFT, 34, "LoadTailQ — dispatch pipeline & credit accounting", 22, "middle", "bold")
 
 # ---------------------------------------------------------------- stage headers
 for x, label in [(D3X, "D3 — Rename"), (D4X, "D4 — Dispatch"),
@@ -314,10 +313,10 @@ note(1200, "Potential future optimizations",
       "• Promote the dependency chain (beyond direct deps)"], OPT)
 
 # ---------------------------------------------------------------- emit
-svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {TOP} {W} {H - TOP}" width="{W}" height="{H - TOP}" '
        f'font-family="Inter, Helvetica, Arial, sans-serif">',
        markers([INK, STAGE_EDGE, CNT_EDGE, NORMAL_EDGE, TAIL_EDGE, ALU_BUS, LD_BUS, STALL]),
-       f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
+       f'<rect y="{TOP}" width="{W}" height="{H - TOP}" fill="#ffffff"/>',
        f'<g transform="translate({-SHIFT},0)">', *out[:N_SHIFTED], "</g>",
        *out[N_SHIFTED:], "</svg>"]
 
